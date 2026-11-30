@@ -855,7 +855,7 @@ test('page and entry titles share a readable fluid scale across responsive width
 					const rect = node.getBoundingClientRect();
 					return {
 						size: Number.parseFloat(getComputedStyle(node).fontSize),
-						expected: Math.min(4.6 * root, Math.max(1.5 * root, root + window.innerWidth * 0.035)),
+						expected: Math.min(4.6 * root, Math.max(root, window.innerWidth * 0.065)),
 						left: rect.left,
 						right: rect.right,
 						viewport: document.documentElement.clientWidth,
