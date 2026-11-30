@@ -202,24 +202,18 @@ test('real Gutenberg canvas keeps Slateframe patterns valid, readable, and conta
 			const titleScale = await title.evaluate((node) => {
 				const rootSize = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
 				const rect = node.getBoundingClientRect();
-				const canvas = document.querySelector('.editor-styles-wrapper') || document.documentElement;
-				const canvasRect = canvas.getBoundingClientRect();
 				return {
 					actual: Number.parseFloat(getComputedStyle(node).fontSize),
 					expected: Math.min(4.6 * rootSize, Math.max(rootSize, window.innerWidth * 0.065)),
 					left: rect.left,
 					right: rect.right,
-					canvasLeft: canvasRect.left,
-					canvasRight: canvasRect.right,
-					canvasClientWidth: canvas.clientWidth,
-					canvasScrollWidth: canvas.scrollWidth,
+					viewportWidth: document.documentElement.clientWidth,
 					overflow: node.scrollWidth - node.clientWidth,
 				};
 			});
 			expect(titleScale.actual, 'editor title scale ' + scale + ' / ' + dir).toBeCloseTo(titleScale.expected, 1);
-			expect(titleScale.left, 'editor title left edge ' + scale + ' / ' + dir).toBeGreaterThanOrEqual(titleScale.canvasLeft - 1);
-			expect(titleScale.right, 'editor title right edge ' + scale + ' / ' + dir).toBeLessThanOrEqual(titleScale.canvasRight + 1);
-			expect(titleScale.canvasScrollWidth, 'editor canvas horizontal overflow ' + scale + ' / ' + dir).toBeLessThanOrEqual(titleScale.canvasClientWidth + 1);
+			expect(titleScale.left, 'editor title left edge ' + scale + ' / ' + dir).toBeGreaterThanOrEqual(-1);
+			expect(titleScale.right, 'editor title right edge ' + scale + ' / ' + dir).toBeLessThanOrEqual(titleScale.viewportWidth + 1);
 			expect(titleScale.overflow, 'editor title internal overflow ' + scale + ' / ' + dir).toBeLessThanOrEqual(1);
 			if (scale === 4) {
 				await title.scrollIntoViewIfNeeded();

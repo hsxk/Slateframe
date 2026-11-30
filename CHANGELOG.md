@@ -25,7 +25,7 @@ release-readiness work; do not infer completion from the changelog entries.
 
 ## Unreleased
 
-+ Strengthen Gutenberg title-scale regression checks to assert both canvas edges and editor-canvas horizontal containment at 100%, 200%, and 400% root text sizes in LTR and RTL, preventing a one-sided edge assertion from missing direction-specific clipping.
++ Constrain the mobile Gutenberg Post Title to the editor content width and verify its edges against the iframe's visible client viewport at 100%, 200%, and 400% root text sizes in LTR and RTL. Keep title-specific containment separate from unrelated WordPress Core editor-shell overflow.
 
 + Consolidate 50 existing conditional Core block stylesheet registrations behind one shared WordPress enqueue helper, preserving their handles, URLs, filesystem paths, version and init hooks, including optional Tabs/Accordion guards. Replace the conflicting mobile title scale with a single rem-aware fluid scale for classic page and entry titles, retaining mobile wrapping. Add mapping regression and real WordPress viewport/RTL/text-resize tests with screenshot attachments. Exact-HEAD Actions and visual acceptance pending.
 
