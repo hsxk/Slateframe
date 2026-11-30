@@ -25,6 +25,8 @@ release-readiness work; do not infer completion from the changelog entries.
 
 ## Unreleased
 
++ Consolidate 50 existing conditional Core block stylesheet registrations behind one shared WordPress enqueue helper, preserving their handles, URLs, filesystem paths, version and init hooks, including optional Tabs/Accordion guards. Replace the conflicting mobile title scale with a single rem-aware fluid scale for classic page and entry titles, retaining mobile wrapping. Add mapping regression and real WordPress viewport/RTL/text-resize tests with screenshot attachments. Exact-HEAD Actions and visual acceptance pending.
+
 + Extend the native Photography shoot plan with an accessible publishing workflow: responsive crop/sequence review, meaningful alternative text and captions, consent and licensing, and keyboard/touch checks for Core Gallery and Lightbox. No new runtime assets or proprietary blocks; pending exact-HEAD Actions and visual acceptance.
 
 + Add a portable Photography shoot-plan pattern built entirely from native WordPress groups, headings, paragraphs and lists. Covers scene/light, composition, access and consent, equipment checks, controlled frame comparison, backups and safe publishing. Reuses existing Slateframe styles without new runtime CSS, JavaScript, remote media or proprietary content; exact-HEAD Actions and visual acceptance required.
