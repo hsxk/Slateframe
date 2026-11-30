@@ -834,6 +834,50 @@ test('publishing primitives remain readable and contained', async ({ page }) => 
 	await expectNoHorizontalOverflow(page, pagePath);
 });
 
+test('page and entry titles share a readable fluid scale across responsive widths', async ({ page }, testInfo) => {
+	test.setTimeout(90_000);
+	const width = projectWidth(testInfo);
+	for (const [route, selector, name] of [
+		[pagePath, '.slateframe-entry-title', 'entry'],
+		['/?s=Slateframe', '.slateframe-page-title', 'search'],
+	]) {
+		await page.goto(route, { waitUntil: 'networkidle' });
+		const title = page.locator(selector);
+		await expect(title).toBeVisible();
+		for (const scale of [1, 2, 4]) {
+			for (const dir of ['ltr', 'rtl']) {
+				await page.locator('html').evaluate((node, settings) => {
+					node.dir = settings.dir;
+					node.style.fontSize = (settings.scale * 100) + '%';
+				}, { scale, dir });
+				const state = await title.evaluate(node => {
+					const root = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+					const rect = node.getBoundingClientRect();
+					return {
+						size: Number.parseFloat(getComputedStyle(node).fontSize),
+						expected: Math.min(4.6 * root, Math.max(1.5 * root, root + window.innerWidth * 0.035)),
+						left: rect.left,
+						right: rect.right,
+						viewport: document.documentElement.clientWidth,
+						overflow: node.scrollWidth - node.clientWidth,
+					};
+				});
+				expect(state.size, name + ' title size at ' + width + ' / ' + scale + ' / ' + dir).toBeCloseTo(state.expected, 1);
+				expect(state.left).toBeGreaterThanOrEqual(-1);
+				expect(state.right).toBeLessThanOrEqual(state.viewport + 1);
+				expect(state.overflow).toBeLessThanOrEqual(1);
+				if ((width === 320 || width === 390 || width === 1440) && dir === 'rtl' && (scale === 1 || scale === 4)) {
+					await title.scrollIntoViewIfNeeded();
+					await testInfo.attach('fluid-title-' + name + '-' + width + '-' + scale + 'x-rtl', {
+						body: await page.screenshot({ animations: 'disabled' }),
+						contentType: 'image/png',
+					});
+				}
+			}
+		}
+	}
+});
+
 test('Core table scroll regions stay on the reading axis and expose keyboard focus', async ({ page }) => {
 	await page.goto(pagePath, { waitUntil: 'networkidle' });
 
