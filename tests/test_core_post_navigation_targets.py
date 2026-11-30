@@ -9,7 +9,7 @@ class CorePostNavigationTargets(unittest.TestCase):
     def test_native_registration_and_editor_parity(self):
         php = (ROOT / "functions.php").read_text()
         self.assertIn("'core/post-navigation-link',", php)
-        self.assertIn("'handle' => 'slateframe-core-post-navigation'", php)
+        self.assertIn("slateframe_enqueue_core_block_style( 'core/post-navigation-link', 'slateframe-core-post-navigation', '/assets/css/core-post-navigation.css' );", php)
         self.assertIn("'assets/css/core-post-navigation.css'", php)
         self.assertIn("add_action( 'init', 'slateframe_register_core_post_navigation_styles', 20 );", php)
         self.assertIn("add_editor_style( array(", php)

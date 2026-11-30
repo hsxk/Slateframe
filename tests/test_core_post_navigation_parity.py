@@ -14,7 +14,7 @@ class CorePostNavigationParity(unittest.TestCase):
         self.assertIn("'slateframe-core-post-navigation'", functions)
         self.assertIn("'assets/css/core-post-navigation.css'", functions)
         self.assertIn(
-            "'path'   => get_template_directory() . '/assets/css/core-post-navigation.css'",
+            "slateframe_enqueue_core_block_style( 'core/post-navigation-link', 'slateframe-core-post-navigation', '/assets/css/core-post-navigation.css' );",
             functions,
         )
         self.assertIn("assets/css/core-post-navigation.css", workflow)

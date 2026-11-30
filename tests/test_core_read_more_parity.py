@@ -9,7 +9,7 @@ class CoreReadMoreParity(unittest.TestCase):
         css = (ROOT / 'assets/css/core-read-more.css').read_text()
         workflow = (ROOT / '.github/workflows/quality.yml').read_text()
         for value in ("function slateframe_register_core_read_more_styles()",
-                      "'core/read-more',", "'handle' => 'slateframe-core-read-more'",
+                      "'core/read-more',", "slateframe_enqueue_core_block_style( 'core/read-more', 'slateframe-core-read-more', '/assets/css/core-read-more.css' );",
                       "'assets/css/core-read-more.css'",
                       "add_action( 'init', 'slateframe_register_core_read_more_styles', 20 );"):
             self.assertIn(value, php)

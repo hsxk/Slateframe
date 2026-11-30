@@ -22,7 +22,7 @@ class CoreParagraphAuthoringContract(unittest.TestCase):
     def test_editor_and_frontend_share_conditional_paragraph_asset(self):
         functions = (ROOT / "functions.php").read_text(encoding="utf-8")
         self.assertIn("'core/paragraph'", functions)
-        self.assertIn("'handle' => 'slateframe-core-paragraph'", functions)
+        self.assertIn("slateframe_enqueue_core_block_style( 'core/paragraph', 'slateframe-core-paragraph', '/assets/css/core-paragraph.css' );", functions)
         self.assertGreaterEqual(functions.count("assets/css/core-paragraph.css"), 3)
 
     def test_400_percent_evidence_is_required_for_both_directions(self):

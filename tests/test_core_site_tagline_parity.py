@@ -11,7 +11,7 @@ class CoreSiteTaglineParity(unittest.TestCase):
         css = (ROOT / 'assets/css/core-site-tagline.css').read_text()
         ci = (ROOT / '.github/workflows/quality.yml').read_text()
         for value in ("function slateframe_register_core_site_tagline_styles()",
-                      "'core/site-tagline',", "'handle' => 'slateframe-core-site-tagline'",
+                      "'core/site-tagline',", "slateframe_enqueue_core_block_style( 'core/site-tagline', 'slateframe-core-site-tagline', '/assets/css/core-site-tagline.css' );",
                       "'assets/css/core-site-tagline.css'",
                       "add_action( 'init', 'slateframe_register_core_site_tagline_styles', 20 );"):
             self.assertIn(value, php)

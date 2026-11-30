@@ -13,7 +13,7 @@ class CorePostTitleParity(unittest.TestCase):
         self.assertIn("'core/post-title'", functions)
         self.assertIn("'slateframe-core-post-title'", functions)
         self.assertIn("'assets/css/core-post-title.css'", functions)
-        self.assertIn("'path'   => get_template_directory() . '/assets/css/core-post-title.css'", functions)
+        self.assertIn("slateframe_enqueue_core_block_style( 'core/post-title', 'slateframe-core-post-title', '/assets/css/core-post-title.css' );", functions)
         self.assertIn('assets/css/core-post-title.css', workflow)
         self.assertIn('test $(wc -c < assets/css/core-post-title.css) -le 400', workflow)
         self.assertLessEqual(len(css.encode()), 400)

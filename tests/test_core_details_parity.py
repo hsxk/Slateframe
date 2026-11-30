@@ -11,7 +11,7 @@ class CoreDetailsParity(unittest.TestCase):
         css = (ROOT / "assets/css/core-details.css").read_text()
         ci = (ROOT / ".github/workflows/quality.yml").read_text()
         for needle in ("function slateframe_register_core_details_styles()",
-                       "'core/details',", "'handle' => 'slateframe-core-details'",
+                       "'core/details',", "slateframe_enqueue_core_block_style( 'core/details', 'slateframe-core-details', '/assets/css/core-details.css' );",
                        "'assets/css/core-details.css'",
                        "add_action( 'init', 'slateframe_register_core_details_styles', 20 );"):
             self.assertIn(needle, php)

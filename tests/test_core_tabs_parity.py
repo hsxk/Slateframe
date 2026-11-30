@@ -10,7 +10,7 @@ class CoreTabsParity(unittest.TestCase):
         source = (ROOT / "functions.php").read_text()
         self.assertIn("WP_Block_Type_Registry::get_instance()->is_registered( 'core/tabs' )", source)
         self.assertIn("'core/tabs',", source)
-        self.assertIn("'handle' => 'slateframe-core-tabs'", source)
+        self.assertIn("slateframe_enqueue_core_block_style( 'core/tabs', 'slateframe-core-tabs', '/assets/css/core-tabs.css' );", source)
         self.assertIn("add_action( 'init', 'slateframe_register_core_tabs_styles', 20 );", source)
         self.assertIn("'assets/css/core-tabs.css',", source)
 

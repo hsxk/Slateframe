@@ -13,7 +13,7 @@ class CoreQueryNoResultsParity(unittest.TestCase):
         for token in (
             "function slateframe_register_core_query_no_results_styles()",
             "'core/query-no-results',",
-            "'handle' => 'slateframe-core-query-no-results'",
+            "slateframe_enqueue_core_block_style( 'core/query-no-results', 'slateframe-core-query-no-results', '/assets/css/core-query-no-results.css' );",
             "'assets/css/core-query-no-results.css'",
             "add_action( 'init', 'slateframe_register_core_query_no_results_styles', 20 );",
         ):

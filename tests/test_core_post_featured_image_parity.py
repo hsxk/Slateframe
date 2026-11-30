@@ -13,7 +13,7 @@ class CorePostFeaturedImageParity(unittest.TestCase):
         self.assertIn("'core/post-featured-image'", functions)
         self.assertIn("'slateframe-core-post-featured-image'", functions)
         self.assertIn("'assets/css/core-post-featured-image.css'", functions)
-        self.assertIn("'path'   => get_template_directory() . '/assets/css/core-post-featured-image.css'", functions)
+        self.assertIn("slateframe_enqueue_core_block_style( 'core/post-featured-image', 'slateframe-core-post-featured-image', '/assets/css/core-post-featured-image.css' );", functions)
         self.assertIn('assets/css/core-post-featured-image.css', workflow)
         self.assertIn('test $(wc -c < assets/css/core-post-featured-image.css) -le 400', workflow)
         self.assertLessEqual(len(css.encode()), 400)

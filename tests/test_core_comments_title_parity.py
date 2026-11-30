@@ -12,7 +12,7 @@ class CoreCommentsTitleParity(unittest.TestCase):
         ci = (ROOT / ".github/workflows/quality.yml").read_text(encoding="utf-8")
         for token in ("function slateframe_register_core_comments_title_styles()",
                       "'core/comments-title',",
-                      "'handle' => 'slateframe-core-comments-title'",
+                      "slateframe_enqueue_core_block_style( 'core/comments-title', 'slateframe-core-comments-title', '/assets/css/core-comments-title.css' );",
                       "'assets/css/core-comments-title.css'",
                       "add_action( 'init', 'slateframe_register_core_comments_title_styles', 20 );"):
             self.assertIn(token, php)

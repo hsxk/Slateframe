@@ -11,7 +11,7 @@ class CoreGroupParity(unittest.TestCase):
         css = (ROOT / "assets/css/core-group.css").read_text()
         ci = (ROOT / ".github/workflows/quality.yml").read_text()
         for value in ("function slateframe_register_core_group_styles()",
-                      "'core/group',", "'handle' => 'slateframe-core-group'",
+                      "'core/group',", "slateframe_enqueue_core_block_style( 'core/group', 'slateframe-core-group', '/assets/css/core-group.css' );",
                       "'assets/css/core-group.css'",
                       "add_action( 'init', 'slateframe_register_core_group_styles', 20 );"):
             self.assertIn(value, php)

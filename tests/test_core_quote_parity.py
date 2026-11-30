@@ -11,7 +11,7 @@ class CoreQuoteParity(unittest.TestCase):
         css = (ROOT / "assets/css/core-quote.css").read_text()
         ci = (ROOT / ".github/workflows/quality.yml").read_text()
         for value in ("function slateframe_register_core_quote_styles()", "'core/quote',",
-                      "'handle' => 'slateframe-core-quote'", "'assets/css/core-quote.css'",
+                      "slateframe_enqueue_core_block_style( 'core/quote', 'slateframe-core-quote', '/assets/css/core-quote.css' );", "'assets/css/core-quote.css'",
                       "add_action( 'init', 'slateframe_register_core_quote_styles', 20 );"):
             self.assertIn(value, php)
         self.assertIn("'assets/css/core-quote.css'", php.split("add_editor_style(", 1)[1].split(");", 1)[0])

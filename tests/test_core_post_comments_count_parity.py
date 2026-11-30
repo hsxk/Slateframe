@@ -13,7 +13,7 @@ class CorePostCommentsCountParity(unittest.TestCase):
         for token in (
             "function slateframe_register_core_post_comments_count_styles()",
             "'core/post-comments-count',",
-            "'handle' => 'slateframe-core-post-comments-count'",
+            "slateframe_enqueue_core_block_style( 'core/post-comments-count', 'slateframe-core-post-comments-count', '/assets/css/core-post-comments-count.css' );",
             "'assets/css/core-post-comments-count.css'",
             "add_action( 'init', 'slateframe_register_core_post_comments_count_styles', 20 );",
         ):

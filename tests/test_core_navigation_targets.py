@@ -9,7 +9,7 @@ class CoreNavigationTargets(unittest.TestCase):
     def test_conditional_core_block_asset_and_editor_parity(self):
         source = (ROOT / "functions.php").read_text()
         self.assertIn("'core/navigation',", source)
-        self.assertIn("'handle' => 'slateframe-core-navigation'", source)
+        self.assertIn("slateframe_enqueue_core_block_style( 'core/navigation', 'slateframe-core-navigation', '/assets/css/core-navigation.css' );", source)
         self.assertIn("'assets/css/core-navigation.css'", source)
         self.assertIn("'assets/css/core-navigation.css',", source)
         self.assertIn("add_action( 'init', 'slateframe_register_core_navigation_styles', 20 );", source)

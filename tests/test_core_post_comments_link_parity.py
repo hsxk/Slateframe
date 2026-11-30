@@ -13,7 +13,7 @@ class CorePostCommentsLinkParity(unittest.TestCase):
         for needle in (
             "function slateframe_register_core_post_comments_link_styles()",
             "'core/post-comments-link',",
-            "'handle' => 'slateframe-core-post-comments-link'",
+            "slateframe_enqueue_core_block_style( 'core/post-comments-link', 'slateframe-core-post-comments-link', '/assets/css/core-post-comments-link.css' );",
             "'assets/css/core-post-comments-link.css'",
             "add_action( 'init', 'slateframe_register_core_post_comments_link_styles', 20 );",
         ):

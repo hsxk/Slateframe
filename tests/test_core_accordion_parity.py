@@ -9,7 +9,7 @@ class CoreAccordionParity(unittest.TestCase):
         source = (ROOT / "functions.php").read_text()
         self.assertIn("function slateframe_register_core_accordion_styles()", source)
         self.assertIn("is_registered( 'core/accordion' )", source)
-        self.assertIn("'handle' => 'slateframe-core-accordion'", source)
+        self.assertIn("slateframe_enqueue_core_block_style( 'core/accordion', 'slateframe-core-accordion', '/assets/css/core-accordion.css' );", source)
         self.assertIn("add_action( 'init', 'slateframe_register_core_accordion_styles', 20 );", source)
 
     def test_editor_uses_same_asset(self):

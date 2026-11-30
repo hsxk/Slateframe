@@ -11,7 +11,7 @@ class CoreSiteTitleParity(unittest.TestCase):
         css = (ROOT / 'assets/css/core-site-title.css').read_text()
         ci = (ROOT / '.github/workflows/quality.yml').read_text()
         for value in ("function slateframe_register_core_site_title_styles()",
-                      "'core/site-title',", "'handle' => 'slateframe-core-site-title'",
+                      "'core/site-title',", "slateframe_enqueue_core_block_style( 'core/site-title', 'slateframe-core-site-title', '/assets/css/core-site-title.css' );",
                       "'assets/css/core-site-title.css'",
                       "add_action( 'init', 'slateframe_register_core_site_title_styles', 20 );"):
             self.assertIn(value, php)

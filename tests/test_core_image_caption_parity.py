@@ -11,7 +11,7 @@ class CoreImageCaptionParity(unittest.TestCase):
         css = (ROOT / 'assets/css/core-image.css').read_text(encoding='utf-8')
         workflow = (ROOT / '.github/workflows/quality.yml').read_text(encoding='utf-8')
         for token in ('function slateframe_register_core_image_styles()',
-                      "'core/image',", "'handle' => 'slateframe-core-image'",
+                      "'core/image',", "slateframe_enqueue_core_block_style( 'core/image', 'slateframe-core-image', '/assets/css/core-image.css' );",
                       "'assets/css/core-image.css'",
                       "add_action( 'init', 'slateframe_register_core_image_styles', 20 );"):
             with self.subTest(token=token):
