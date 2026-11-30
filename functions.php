@@ -73,8 +73,8 @@ add_action( 'after_setup_theme', 'slateframe_setup' );
 /**
  * Register a conditional Core block stylesheet with matching URL and disk path.
  *
- * @param string $block_name Core block name.
- * @param string $handle     Stylesheet handle.
+ * @param string $block_name    Core block name.
+ * @param string $handle        Stylesheet handle.
  * @param string $relative_path Theme-relative stylesheet path.
  */
 function slateframe_enqueue_core_block_style( $block_name, $handle, $relative_path ) {
@@ -158,7 +158,6 @@ function slateframe_register_core_archive_heading_styles() {
 }
 add_action( 'init', 'slateframe_register_core_archive_heading_styles', 20 );
 
-
 /**
  * Bound native WordPress 7.1 Core Tabs without replacing its interactivity.
  *
@@ -211,10 +210,6 @@ function slateframe_register_core_av_styles() {
 }
 add_action( 'init', 'slateframe_register_core_av_styles', 20 );
 
-
-
-
-
 /**
  * Bound native Core Embed media and multilingual captions.
  *
@@ -256,7 +251,6 @@ function slateframe_register_core_latest_comments_styles() {
 }
 add_action( 'init', 'slateframe_register_core_latest_comments_styles', 20 );
 
-
 /**
  * Bound native Core Categories lists, hierarchy and dropdown controls.
  * Core owns taxonomy queries, counts, archive URLs and select navigation.
@@ -283,7 +277,6 @@ function slateframe_register_core_tag_cloud_styles() {
 	slateframe_enqueue_core_block_style( 'core/tag-cloud', 'slateframe-core-tag-cloud', '/assets/css/core-tag-cloud.css' );
 }
 add_action( 'init', 'slateframe_register_core_tag_cloud_styles', 20 );
-
 
 /**
  * Keep native Core Page List hierarchies readable and touch accessible.
@@ -337,7 +330,6 @@ function slateframe_register_core_comments_thread_styles() {
 	slateframe_enqueue_core_block_style( 'core/comments', 'slateframe-core-comments-thread', '/assets/css/core-comments-thread.css' );
 }
 add_action( 'init', 'slateframe_register_core_comments_thread_styles', 20 );
-
 
 /**
  * Bound the native Core Post Comments Form without owning submissions.
@@ -438,7 +430,6 @@ function slateframe_register_core_post_author_biography_styles() {
 }
 add_action( 'init', 'slateframe_register_core_post_author_biography_styles', 20 );
 
-
 /**
  * Keep Core's approved comment count legible without owning moderation.
  *
@@ -491,7 +482,6 @@ function slateframe_register_core_post_featured_image_styles() {
 	slateframe_enqueue_core_block_style( 'core/post-featured-image', 'slateframe-core-post-featured-image', '/assets/css/core-post-featured-image.css' );
 }
 add_action( 'init', 'slateframe_register_core_post_featured_image_styles', 20 );
-
 
 /**
  * Register optional block/widget regions.
@@ -1690,7 +1680,6 @@ function slateframe_register_core_quote_styles() {
 }
 add_action( 'init', 'slateframe_register_core_quote_styles', 20 );
 
-
 /**
  * Bound native Core Pullquote presentation without replacing authored variants.
  *
@@ -1742,7 +1731,6 @@ function slateframe_register_core_heading_styles() {
 	slateframe_enqueue_core_block_style( 'core/heading', 'slateframe-core-heading', '/assets/css/core-heading.css' );
 }
 add_action( 'init', 'slateframe_register_core_heading_styles', 20 );
-
 
 /**
  * Bound native Core Image captions without changing media or lightbox behavior.
