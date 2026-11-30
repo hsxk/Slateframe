@@ -23,7 +23,7 @@ class CoreParagraphAuthoringContract(unittest.TestCase):
         functions = (ROOT / "functions.php").read_text(encoding="utf-8")
         self.assertIn("'core/paragraph'", functions)
         self.assertIn("slateframe_enqueue_core_block_style( 'core/paragraph', 'slateframe-core-paragraph', '/assets/css/core-paragraph.css' );", functions)
-        self.assertGreaterEqual(functions.count("assets/css/core-paragraph.css"), 3)
+        self.assertIn("'assets/css/core-paragraph.css',", functions)
 
     def test_400_percent_evidence_is_required_for_both_directions(self):
         workflow = (ROOT / ".github/workflows/quality.yml").read_text(encoding="utf-8")
