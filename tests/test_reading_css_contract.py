@@ -93,6 +93,20 @@ class SharedReadingCssTest(unittest.TestCase):
                 with self.subTest(file=path.name, legacy=legacy):
                     self.assertNotIn(legacy, css)
 
+    def test_mobile_editor_title_uses_logical_gutter_within_budget(self):
+        editor = EDITOR.read_text(encoding="utf-8")
+        mobile_rule = (
+            "@media(max-width:480px){& .wp-block-post-title:not(.wp-block-query .wp-block-post-title){"
+        )
+        self.assertIn(mobile_rule, editor)
+        declarations = editor.split(mobile_rule, 1)[1].split("}", 1)[0]
+        self.assertIn(
+            "max-inline-size:calc(100% - 2*var(--slateframe-gutter))",
+            declarations,
+        )
+        self.assertNotIn("max-width:", declarations)
+        self.assertLessEqual(len(editor.encode("utf-8")), 5000)
+
     def test_existing_asset_budgets(self):
         self.assertLessEqual(READING.stat().st_size, 7000)
         self.assertLessEqual(EDITOR.stat().st_size, 5000)
