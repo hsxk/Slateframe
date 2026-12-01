@@ -1,4 +1,4 @@
-""""Keep Gutenberg photography captions readable and consistent in the editor."""
+"""Keep Gutenberg photography captions readable and consistent in the editor."""
 from pathlib import Path
 import re
 import unittest
@@ -36,7 +36,7 @@ class PhotographyCaptionContractTest(unittest.TestCase):
         self.assertIn(selector, editor)
         declarations = editor.split(selector, 1)[1].split("}", 1)[0].replace(" ", "")
         # CSS accepts both .875rem and 0.875rem; they are the same computed size.
-        self.assertRegex(declarations, r"(?:^|;)font-size:0?\\.875rem(?:;|$)")
+        self.assertRegex(declarations, r"(?:^|;)font-size:0?\.875rem(?:;|$)")
         self.assertIn("line-height:1.55", declarations)
 
 
