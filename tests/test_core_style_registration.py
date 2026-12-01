@@ -74,13 +74,13 @@ class CoreStyleRegistrationTest(unittest.TestCase):
 
     def test_all_conditional_styles_share_one_registration_entry_point(self):
         helper_definitions = re.findall(
-            r"function\\s+slateframe_enqueue_core_block_style\\s*\\(", SOURCE
+            r"function\s+slateframe_enqueue_core_block_style\s*\(", SOURCE
         )
         helper_references = re.findall(
-            r"\\bslateframe_enqueue_core_block_style\\s*\\(", SOURCE
+            r"\bslateframe_enqueue_core_block_style\s*\(", SOURCE
         )
         direct_wordpress_registrations = re.findall(
-            r"\\bwp_enqueue_block_style\\s*\\(", SOURCE
+            r"\bwp_enqueue_block_style\s*\(", SOURCE
         )
 
         self.assertEqual(1, len(helper_definitions))
