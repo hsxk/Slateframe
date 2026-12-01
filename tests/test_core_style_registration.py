@@ -72,6 +72,21 @@ class CoreStyleRegistrationTest(unittest.TestCase):
         ):
             self.assertIn(token, helper.group())
 
+    def test_all_conditional_styles_share_one_registration_entry_point(self):
+        helper_definitions = re.findall(
+            r"function\\s+slateframe_enqueue_core_block_style\\s*\\(", SOURCE
+        )
+        helper_references = re.findall(
+            r"\\bslateframe_enqueue_core_block_style\\s*\\(", SOURCE
+        )
+        direct_wordpress_registrations = re.findall(
+            r"\\bwp_enqueue_block_style\\s*\\(", SOURCE
+        )
+
+        self.assertEqual(1, len(helper_definitions))
+        self.assertEqual(48, len(helper_references) - len(helper_definitions))
+        self.assertEqual(1, len(direct_wordpress_registrations))
+
     def test_existing_registrations_keep_handles_paths_and_hooks(self):
         for callback, block, handle, asset in BASELINE:
             with self.subTest(block=block):
