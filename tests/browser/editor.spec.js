@@ -190,6 +190,52 @@ test('real Gutenberg canvas keeps Slateframe patterns valid, readable, and conta
 	const title = canvas.locator('.wp-block-post-title').first();
 	await expect(title).toBeVisible();
 
+	// The editor canvas must use the same rem-aware fluid title scale as the
+	// published Page/Entry title, including when readers enlarge root text.
+	const editorDocument = canvas.locator('html');
+	for (const scale of [1, 2, 4]) {
+		for (const dir of ['ltr', 'rtl']) {
+			await editorDocument.evaluate((node, settings) => {
+				node.dir = settings.dir;
+				node.style.fontSize = (settings.scale * 100) + '%';
+			}, { scale, dir });
+			const titleScale = await title.evaluate((node) => {
+				const rootSize = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+				const rect = node.getBoundingClientRect();
+				return {
+					actual: Number.parseFloat(getComputedStyle(node).fontSize),
+					expected: Math.min(4.6 * rootSize, Math.max(rootSize, window.innerWidth * 0.065)),
+					left: rect.left,
+					right: rect.right,
+					viewportWidth: document.documentElement.clientWidth,
+					mobileGutter: Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--slateframe-gutter-min')) || 16,
+					overflow: node.scrollWidth - node.clientWidth,
+				};
+			});
+			expect(titleScale.actual, 'editor title scale ' + scale + ' / ' + dir).toBeCloseTo(titleScale.expected, 1);
+			expect(titleScale.left, 'editor title left edge ' + scale + ' / ' + dir).toBeGreaterThanOrEqual(-1);
+			expect(titleScale.right, 'editor title right edge ' + scale + ' / ' + dir).toBeLessThanOrEqual(titleScale.viewportWidth + 1);
+			if (titleScale.viewportWidth <= 480) {
+				expect(titleScale.left, 'editor title logical start gutter ' + scale + ' / ' + dir).toBeGreaterThanOrEqual(titleScale.mobileGutter - 1);
+				expect(titleScale.right, 'editor title logical end gutter ' + scale + ' / ' + dir).toBeLessThanOrEqual(titleScale.viewportWidth - titleScale.mobileGutter + 1);
+			}
+			expect(titleScale.overflow, 'editor title internal overflow ' + scale + ' / ' + dir).toBeLessThanOrEqual(1);
+			if (scale === 4) {
+				await title.scrollIntoViewIfNeeded();
+				const screenshotDir = path.resolve('test-artifacts/screenshots');
+				await fs.mkdir(screenshotDir, { recursive: true });
+				await page.screenshot({
+					path: path.join(screenshotDir, `gutenberg-${testInfo.project.name}-title-400pct-${dir}.png`),
+					fullPage: false,
+				});
+			}
+		}
+	}
+	await editorDocument.evaluate((node) => {
+		node.dir = 'ltr';
+		node.style.fontSize = '100%';
+	});
+
 	const containment = await root.evaluate((node) => ({
 		clientWidth: node.clientWidth,
 		scrollWidth: node.scrollWidth,

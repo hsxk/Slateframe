@@ -11,7 +11,7 @@ class CoreArchivesParity(unittest.TestCase):
         css = (ROOT / "assets/css/core-archives.css").read_text(encoding="utf-8")
         workflow = (ROOT / ".github/workflows/quality.yml").read_text(encoding="utf-8")
         for needle in ("function slateframe_register_core_archives_styles()",
-                       "'core/archives',", "'handle' => 'slateframe-core-archives'",
+                       "'core/archives',", "slateframe_enqueue_core_block_style( 'core/archives', 'slateframe-core-archives', '/assets/css/core-archives.css' );",
                        "'assets/css/core-archives.css'",
                        "add_action( 'init', 'slateframe_register_core_archives_styles', 20 );"):
             self.assertIn(needle, php)

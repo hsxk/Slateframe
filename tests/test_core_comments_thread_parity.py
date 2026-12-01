@@ -10,7 +10,7 @@ class CoreCommentsThreadParity(unittest.TestCase):
         css = (ROOT / "assets/css/core-comments-thread.css").read_text(encoding="utf-8")
         workflow = (ROOT / ".github/workflows/quality.yml").read_text(encoding="utf-8")
         for token in ("function slateframe_register_core_comments_thread_styles()",
-                      "'core/comments',", "'handle' => 'slateframe-core-comments-thread'",
+                      "'core/comments',", "slateframe_enqueue_core_block_style( 'core/comments', 'slateframe-core-comments-thread', '/assets/css/core-comments-thread.css' );",
                       "'assets/css/core-comments-thread.css'",
                       "add_action( 'init', 'slateframe_register_core_comments_thread_styles', 20 );"):
             self.assertIn(token, php)

@@ -12,7 +12,7 @@ class CorePostAuthorNameParity(unittest.TestCase):
         workflow = (ROOT / '.github/workflows/quality.yml').read_text(encoding='utf-8')
         for token in ('function slateframe_register_core_post_author_name_styles()',
                       "'core/post-author-name',",
-                      "'handle' => 'slateframe-core-post-author-name'",
+                      "slateframe_enqueue_core_block_style( 'core/post-author-name', 'slateframe-core-post-author-name', '/assets/css/core-post-author-name.css' );",
                       "'assets/css/core-post-author-name.css'",
                       "add_action( 'init', 'slateframe_register_core_post_author_name_styles', 20 );"):
             with self.subTest(token=token):

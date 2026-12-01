@@ -11,7 +11,7 @@ class CoreSeparatorParity(unittest.TestCase):
         css = (ROOT / "assets/css/core-separator.css").read_text()
         ci = (ROOT / ".github/workflows/quality.yml").read_text()
         for value in ("function slateframe_register_core_separator_styles()",
-                      "'core/separator',", "'handle' => 'slateframe-core-separator'",
+                      "'core/separator',", "slateframe_enqueue_core_block_style( 'core/separator', 'slateframe-core-separator', '/assets/css/core-separator.css' );",
                       "'assets/css/core-separator.css'",
                       "add_action( 'init', 'slateframe_register_core_separator_styles', 20 );"):
             self.assertIn(value, php)

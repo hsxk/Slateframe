@@ -11,7 +11,7 @@ class CoreTableParity(unittest.TestCase):
         css = (ROOT / "assets/css/core-table.css").read_text(encoding="utf-8")
         ci = (ROOT / ".github/workflows/quality.yml").read_text(encoding="utf-8")
         for token in ("function slateframe_register_core_table_styles()", "'core/table',",
-                      "'handle' => 'slateframe-core-table'",
+                      "slateframe_enqueue_core_block_style( 'core/table', 'slateframe-core-table', '/assets/css/core-table.css' );",
                       "'assets/css/core-table.css'",
                       "add_action( 'init', 'slateframe_register_core_table_styles', 20 );"):
             self.assertIn(token, php)

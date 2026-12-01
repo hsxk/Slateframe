@@ -11,7 +11,7 @@ class CoreAudiovisualParity(unittest.TestCase):
         self.assertIn("function slateframe_register_core_av_styles()", php)
         self.assertIn("foreach ( array( 'video', 'audio' ) as $block )", php)
         self.assertIn("'core/' . $block", php)
-        self.assertIn("'handle' => 'slateframe-core-' . $block", php)
+        self.assertIn("slateframe_enqueue_core_block_style( 'core/' . $block, 'slateframe-core-' . $block, '/assets/css/core-' . $block . '.css' );", php)
         self.assertIn("add_action( 'init', 'slateframe_register_core_av_styles', 20 );", php)
         for name in ("video", "audio"):
             self.assertIn(f"'assets/css/core-{name}.css'", php)

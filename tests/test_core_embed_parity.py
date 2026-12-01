@@ -11,7 +11,7 @@ class CoreEmbedParity(unittest.TestCase):
         css = (ROOT / "assets/css/core-embed.css").read_text(encoding="utf-8")
         workflow = (ROOT / ".github/workflows/quality.yml").read_text(encoding="utf-8")
         for needle in ("function slateframe_register_core_embed_styles()",
-                       "'core/embed',", "'handle' => 'slateframe-core-embed'",
+                       "'core/embed',", "slateframe_enqueue_core_block_style( 'core/embed', 'slateframe-core-embed', '/assets/css/core-embed.css' );",
                        "add_action( 'init', 'slateframe_register_core_embed_styles', 20 );",
                        "'assets/css/core-embed.css'"):
             self.assertIn(needle, php)

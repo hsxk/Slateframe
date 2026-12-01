@@ -1,5 +1,6 @@
 """Keep Gutenberg photography captions readable and consistent in the editor."""
 from pathlib import Path
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,9 +34,10 @@ class PhotographyCaptionContractTest(unittest.TestCase):
         editor = EDITOR.read_text(encoding="utf-8")
         selector = "& .wp-element-caption{"
         self.assertIn(selector, editor)
-        declarations = editor.split(selector, 1)[1].split("}", 1)[0]
-        self.assertIn("font-size:0.875rem", declarations.replace(" ", ""))
-        self.assertIn("line-height:1.55", declarations.replace(" ", ""))
+        declarations = editor.split(selector, 1)[1].split("}", 1)[0].replace(" ", "")
+        # CSS accepts both .875rem and 0.875rem; they are the same computed size.
+        self.assertRegex(declarations, r"(?:^|;)font-size:0?\.875rem(?:;|$)")
+        self.assertIn("line-height:1.55", declarations)
 
 
 if __name__ == "__main__":

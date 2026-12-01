@@ -13,7 +13,7 @@ class CoreFileParity(unittest.TestCase):
         for token in (
             "function slateframe_register_core_file_styles()",
             "'core/file',",
-            "'handle' => 'slateframe-core-file'",
+            "slateframe_enqueue_core_block_style( 'core/file', 'slateframe-core-file', '/assets/css/core-file.css' );",
             "'assets/css/core-file.css'",
             "add_action( 'init', 'slateframe_register_core_file_styles', 20 );",
         ):

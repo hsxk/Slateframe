@@ -11,7 +11,7 @@ class CorePullquoteParity(unittest.TestCase):
         css = (ROOT / 'assets/css/core-pullquote.css').read_text()
         ci = (ROOT / '.github/workflows/quality.yml').read_text()
         for expected in ('function slateframe_register_core_pullquote_styles()',
-                         "'core/pullquote',", "'handle' => 'slateframe-core-pullquote'",
+                         "'core/pullquote',", "slateframe_enqueue_core_block_style( 'core/pullquote', 'slateframe-core-pullquote', '/assets/css/core-pullquote.css' );",
                          "'assets/css/core-pullquote.css'",
                          "add_action( 'init', 'slateframe_register_core_pullquote_styles', 20 );"):
             self.assertIn(expected, php)

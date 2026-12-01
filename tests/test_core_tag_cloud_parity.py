@@ -13,7 +13,7 @@ class CoreTagCloudParity(unittest.TestCase):
         for needle in (
             "function slateframe_register_core_tag_cloud_styles()",
             "'core/tag-cloud',",
-            "'handle' => 'slateframe-core-tag-cloud'",
+            "slateframe_enqueue_core_block_style( 'core/tag-cloud', 'slateframe-core-tag-cloud', '/assets/css/core-tag-cloud.css' );",
             "'assets/css/core-tag-cloud.css'",
             "add_action( 'init', 'slateframe_register_core_tag_cloud_styles', 20 );",
         ):

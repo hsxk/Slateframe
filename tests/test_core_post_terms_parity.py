@@ -13,7 +13,7 @@ class CorePostTermsParity(unittest.TestCase):
         for needle in (
             "function slateframe_register_core_post_terms_styles()",
             "'core/post-terms',",
-            "'handle' => 'slateframe-core-post-terms'",
+            "slateframe_enqueue_core_block_style( 'core/post-terms', 'slateframe-core-post-terms', '/assets/css/core-post-terms.css' );",
             "'assets/css/core-post-terms.css'",
             "add_action( 'init', 'slateframe_register_core_post_terms_styles', 20 );",
         ):

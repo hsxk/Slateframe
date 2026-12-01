@@ -9,7 +9,7 @@ class CorePostExcerptParity(unittest.TestCase):
         css = (ROOT / 'assets/css/core-post-excerpt.css').read_text(encoding='utf-8')
         workflow = (ROOT / '.github/workflows/quality.yml').read_text(encoding='utf-8')
         for token in ('function slateframe_register_core_post_excerpt_styles()',
-                      "'core/post-excerpt',", "'handle' => 'slateframe-core-post-excerpt'",
+                      "'core/post-excerpt',", "slateframe_enqueue_core_block_style( 'core/post-excerpt', 'slateframe-core-post-excerpt', '/assets/css/core-post-excerpt.css' );",
                       "'assets/css/core-post-excerpt.css'",
                       "add_action( 'init', 'slateframe_register_core_post_excerpt_styles', 20 );"):
             with self.subTest(token=token): self.assertIn(token, php)

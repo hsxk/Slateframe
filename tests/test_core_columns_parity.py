@@ -11,7 +11,7 @@ class CoreColumnsParity(unittest.TestCase):
         css = (ROOT / 'assets/css/core-columns.css').read_text()
         ci = (ROOT / '.github/workflows/quality.yml').read_text()
         for value in ("function slateframe_register_core_columns_styles()",
-                      "'core/columns',", "'handle' => 'slateframe-core-columns'",
+                      "'core/columns',", "slateframe_enqueue_core_block_style( 'core/columns', 'slateframe-core-columns', '/assets/css/core-columns.css' );",
                       "'assets/css/core-columns.css'",
                       "add_action( 'init', 'slateframe_register_core_columns_styles', 20 );"):
             self.assertIn(value, php)

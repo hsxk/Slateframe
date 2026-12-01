@@ -12,7 +12,7 @@ class CorePostAuthorBiographyParity(unittest.TestCase):
         workflow = (ROOT / '.github/workflows/quality.yml').read_text(encoding='utf-8')
         for token in ("function slateframe_register_core_post_author_biography_styles()",
                       "'core/post-author-biography',",
-                      "'handle' => 'slateframe-core-post-author-biography'",
+                      "slateframe_enqueue_core_block_style( 'core/post-author-biography', 'slateframe-core-post-author-biography', '/assets/css/core-post-author-biography.css' );",
                       "'assets/css/core-post-author-biography.css'",
                       "add_action( 'init', 'slateframe_register_core_post_author_biography_styles', 20 );"):
             self.assertIn(token, php)

@@ -13,7 +13,7 @@ class CorePostCommentsFormParity(unittest.TestCase):
         for token in (
             "function slateframe_register_core_post_comments_form_styles()",
             "'core/post-comments-form',",
-            "'handle' => 'slateframe-core-post-comments-form'",
+            "slateframe_enqueue_core_block_style( 'core/post-comments-form', 'slateframe-core-post-comments-form', '/assets/css/core-post-comments-form.css' );",
             "'assets/css/core-post-comments-form.css'",
             "add_action( 'init', 'slateframe_register_core_post_comments_form_styles', 20 );",
         ):

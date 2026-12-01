@@ -11,7 +11,7 @@ class CoreAvatarParity(unittest.TestCase):
         css = (ROOT / 'assets/css/core-avatar.css').read_text(encoding='utf-8')
         workflow = (ROOT / '.github/workflows/quality.yml').read_text(encoding='utf-8')
         for token in ('function slateframe_register_core_avatar_styles()',
-                      "'core/avatar',", "'handle' => 'slateframe-core-avatar'",
+                      "'core/avatar',", "slateframe_enqueue_core_block_style( 'core/avatar', 'slateframe-core-avatar', '/assets/css/core-avatar.css' );",
                       "'assets/css/core-avatar.css'",
                       "add_action( 'init', 'slateframe_register_core_avatar_styles', 20 );"):
             with self.subTest(token=token):

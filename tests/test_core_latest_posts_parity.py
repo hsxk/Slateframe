@@ -11,7 +11,7 @@ class CoreLatestPostsParity(unittest.TestCase):
         css = (ROOT / 'assets/css/core-latest-posts.css').read_text(encoding='utf-8')
         workflow = (ROOT / '.github/workflows/quality.yml').read_text(encoding='utf-8')
         for needle in ('function slateframe_register_core_latest_posts_styles()',
-                       "'core/latest-posts',", "'handle' => 'slateframe-core-latest-posts'",
+                       "'core/latest-posts',", "slateframe_enqueue_core_block_style( 'core/latest-posts', 'slateframe-core-latest-posts', '/assets/css/core-latest-posts.css' );",
                        "'assets/css/core-latest-posts.css'",
                        "add_action( 'init', 'slateframe_register_core_latest_posts_styles', 20 );"):
             self.assertIn(needle, php)

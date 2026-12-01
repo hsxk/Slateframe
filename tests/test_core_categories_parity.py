@@ -11,7 +11,7 @@ class CoreCategoriesParity(unittest.TestCase):
         css = (ROOT / 'assets/css/core-categories.css').read_text(encoding='utf-8')
         workflow = (ROOT / '.github/workflows/quality.yml').read_text(encoding='utf-8')
         for needle in ("function slateframe_register_core_categories_styles()",
-                       "'core/categories',", "'handle' => 'slateframe-core-categories'",
+                       "'core/categories',", "slateframe_enqueue_core_block_style( 'core/categories', 'slateframe-core-categories', '/assets/css/core-categories.css' );",
                        "'assets/css/core-categories.css'",
                        "add_action( 'init', 'slateframe_register_core_categories_styles', 20 );"):
             self.assertIn(needle, php)

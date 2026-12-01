@@ -15,7 +15,7 @@ class CorePostDateParity(unittest.TestCase):
         css = (ROOT / 'assets/css/core-post-date.css').read_text(encoding='utf-8')
         workflow = (ROOT / '.github/workflows/quality.yml').read_text(encoding='utf-8')
         for token in ('function slateframe_register_core_post_date_styles()',
-                      "'core/post-date',", "'handle' => 'slateframe-core-post-date'",
+                      "'core/post-date',", "slateframe_enqueue_core_block_style( 'core/post-date', 'slateframe-core-post-date', '/assets/css/core-post-date.css' );",
                       "'assets/css/core-post-date.css'",
                       "add_action( 'init', 'slateframe_register_core_post_date_styles', 20 );"):
             with self.subTest(token=token): self.assertIn(token, php)

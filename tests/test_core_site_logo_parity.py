@@ -9,7 +9,7 @@ class CoreSiteLogoParity(unittest.TestCase):
         css = (ROOT / 'assets/css/core-site-logo.css').read_text()
         ci = (ROOT / '.github/workflows/quality.yml').read_text()
         for value in ("function slateframe_register_core_site_logo_styles()",
-                      "'core/site-logo',", "'handle' => 'slateframe-core-site-logo'",
+                      "'core/site-logo',", "slateframe_enqueue_core_block_style( 'core/site-logo', 'slateframe-core-site-logo', '/assets/css/core-site-logo.css' );",
                       "'assets/css/core-site-logo.css'",
                       "add_action( 'init', 'slateframe_register_core_site_logo_styles', 20 );"):
             self.assertIn(value, php)
