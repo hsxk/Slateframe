@@ -25,6 +25,8 @@ release-readiness work; do not infer completion from the changelog entries.
 
 ## Unreleased
 
++ Keep the editor stylesheet within its existing 5 KB budget by removing the duplicate physical mobile title width declaration while preserving logical max-inline-size gutter containment. Add a static regression guard; browser 320–480px LTR/RTL 100%/200%/400% checks remain the visual acceptance gate.
+
 + Keep the mobile Gutenberg Post Title inset from both logical canvas edges at 320–480px, including 400% root text sizing and RTL. Add browser assertions for the shared 16px minimum gutter so large translated glyphs do not sit flush against or clip at the viewport edge.
 
 
