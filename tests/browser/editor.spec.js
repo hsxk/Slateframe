@@ -208,12 +208,17 @@ test('real Gutenberg canvas keeps Slateframe patterns valid, readable, and conta
 					left: rect.left,
 					right: rect.right,
 					viewportWidth: document.documentElement.clientWidth,
+					mobileGutter: Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--slateframe-gutter-min')) || 16,
 					overflow: node.scrollWidth - node.clientWidth,
 				};
 			});
 			expect(titleScale.actual, 'editor title scale ' + scale + ' / ' + dir).toBeCloseTo(titleScale.expected, 1);
 			expect(titleScale.left, 'editor title left edge ' + scale + ' / ' + dir).toBeGreaterThanOrEqual(-1);
 			expect(titleScale.right, 'editor title right edge ' + scale + ' / ' + dir).toBeLessThanOrEqual(titleScale.viewportWidth + 1);
+			if (titleScale.viewportWidth <= 480) {
+				expect(titleScale.left, 'editor title logical start gutter ' + scale + ' / ' + dir).toBeGreaterThanOrEqual(titleScale.mobileGutter - 1);
+				expect(titleScale.right, 'editor title logical end gutter ' + scale + ' / ' + dir).toBeLessThanOrEqual(titleScale.viewportWidth - titleScale.mobileGutter + 1);
+			}
 			expect(titleScale.overflow, 'editor title internal overflow ' + scale + ' / ' + dir).toBeLessThanOrEqual(1);
 			if (scale === 4) {
 				await title.scrollIntoViewIfNeeded();
